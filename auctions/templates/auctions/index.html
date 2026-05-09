@@ -12,7 +12,13 @@
             <div>
                 <h2><a href="{% url 'listing' listing.id %}">{{ listing.title }}</a></h2>
                 <p>{{ listing.description }}</p>
-                <p>Price: ${{ listing.starting_bid }}</p>
+        {% with highest_bid=listing.bids.all|dictsort:"amount"|last %}
+            {% if highest_bid %}
+                <p>Current Price: ${{ highest_bid.amount }}</p>
+            {% else %}
+                <p>Starting Price: ${{ listing.starting_bid }}</p>
+            {% endif %}
+        {% endwith %}
             </div>
     {% endfor %}
 
